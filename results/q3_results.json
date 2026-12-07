@@ -1,0 +1,1016 @@
+{
+  "question": "Q3",
+  "title": "Regression on Ames House Prices: audit, regularisation, bias-variance, residuals",
+  "dataset": {
+    "dataset": "Ames House Prices, Kaggle training file (OpenML data_id=42165)",
+    "n_rows": 1460,
+    "n_features": 79,
+    "target": "SalePrice",
+    "target_units": "USD",
+    "dropped_columns": [
+      "Id"
+    ],
+    "recoded_columns": {
+      "MSSubClass": "numeric code -> categorical string"
+    },
+    "split": {
+      "dataset": "regression",
+      "seed": 42,
+      "ratios": {
+        "train": 0.6,
+        "val": 0.2,
+        "test": 0.2
+      },
+      "stratification": "stratified on quintiles of log1p(SalePrice)",
+      "n_total": 1460,
+      "sizes": {
+        "train": 876,
+        "val": 292,
+        "test": 292
+      },
+      "sha256": {
+        "train": "a42bde6c27f4f1ce5d2a7e36a6a1fb8e0eadb94c45930cbd33b2efad041e6a0d",
+        "val": "0d1183cbb0d9e396237be31f36627e254facec0720de5616c83ec7bb2995f0fa",
+        "test": "6c9423e6023a06dd6f67a5e788e46deb9f88b067a6f9cb70210cbb87ce6aa73a"
+      },
+      "target_mean_usd": {
+        "train": 182737.625571,
+        "val": 180813.486301,
+        "test": 175579.616438
+      }
+    }
+  },
+  "split_sizes": {
+    "train": 876,
+    "val": 292,
+    "test": 292
+  },
+  "target_units": "USD. Every model is a TransformedTargetRegressor(func=log1p, inverse_func=expm1): it is trained on log1p(SalePrice) and predictions are back-transformed with expm1 before any MAE / RMSE / R^2 is computed, so all metrics are in US dollars.",
+  "seed": 42,
+  "cv": "KFold(n_splits=5, shuffle=True, random_state=42) on the 876 training rows",
+  "audit": {
+    "partition_audited": "train",
+    "n_rows": 876,
+    "n_features": 79,
+    "n_numeric": 35,
+    "n_categorical": 44,
+    "missing": {
+      "n_columns_with_missing": 19,
+      "total_missing_cells": 4204,
+      "structural_na_counts": {
+        "PoolQC": 872,
+        "MiscFeature": 847,
+        "Alley": 826,
+        "Fence": 702,
+        "FireplaceQu": 426,
+        "GarageCond": 48,
+        "GarageType": 48,
+        "GarageYrBlt": 48,
+        "GarageFinish": 48,
+        "GarageQual": 48,
+        "BsmtFinType2": 26,
+        "BsmtExposure": 25,
+        "BsmtCond": 25,
+        "BsmtQual": 25,
+        "BsmtFinType1": 25
+      },
+      "true_missing_counts": {
+        "LotFrontage": 154,
+        "MasVnrType": 5,
+        "MasVnrArea": 5,
+        "Electrical": 1
+      },
+      "structural_na_total": 4039,
+      "true_missing_total": 165,
+      "inconsistent_structural_na": {
+        "BsmtFinType2": {
+          "guard_column": "TotalBsmtSF",
+          "n_na_with_feature_present": 1,
+          "interpretation": "NA although the feature exists -> really unknown, but mapped to 'None' by the stateless step"
+        }
+      },
+      "pct_missing_by_column": {
+        "PoolQC": 99.543379,
+        "MiscFeature": 96.689498,
+        "Alley": 94.292237,
+        "Fence": 80.136986,
+        "FireplaceQu": 48.630137,
+        "LotFrontage": 17.579909,
+        "GarageCond": 5.479452,
+        "GarageType": 5.479452,
+        "GarageYrBlt": 5.479452,
+        "GarageFinish": 5.479452,
+        "GarageQual": 5.479452,
+        "BsmtFinType2": 2.968037,
+        "BsmtExposure": 2.853881,
+        "BsmtCond": 2.853881,
+        "BsmtQual": 2.853881,
+        "BsmtFinType1": 2.853881,
+        "MasVnrType": 0.570776,
+        "MasVnrArea": 0.570776,
+        "Electrical": 0.114155
+      }
+    },
+    "target": {
+      "units": "USD",
+      "mean": 182737.625571,
+      "median": 164250.0,
+      "std": 83381.025352,
+      "min": 34900.0,
+      "max": 755000.0,
+      "skew_raw": 2.041355,
+      "skew_log1p": 0.200954,
+      "kurtosis_raw": 7.280559,
+      "kurtosis_log1p": 0.920877
+    },
+    "high_correlation_pairs": [
+      {
+        "feature_a": "GarageCars",
+        "feature_b": "GarageArea",
+        "pearson_r": 0.898824
+      },
+      {
+        "feature_a": "GrLivArea",
+        "feature_b": "TotRmsAbvGrd",
+        "pearson_r": 0.827384
+      },
+      {
+        "feature_a": "TotalBsmtSF",
+        "feature_b": "1stFlrSF",
+        "pearson_r": 0.817751
+      },
+      {
+        "feature_a": "YearBuilt",
+        "feature_b": "GarageYrBlt",
+        "pearson_r": 0.81231
+      }
+    ],
+    "correlation_threshold": 0.8,
+    "top_correlations_with_log_target": {
+      "OverallQual": 0.827056,
+      "GrLivArea": 0.730417,
+      "GarageCars": 0.684138,
+      "GarageArea": 0.663238,
+      "TotalBsmtSF": 0.63165,
+      "1stFlrSF": 0.615583,
+      "FullBath": 0.597136,
+      "YearRemodAdd": 0.574127,
+      "YearBuilt": 0.573824,
+      "TotRmsAbvGrd": 0.551499
+    },
+    "outliers": {
+      "rule": "GrLivArea > 4000 sq ft (De Cock 2011)",
+      "n_rows": 3,
+      "rows": [
+        {
+          "GrLivArea": 4676,
+          "SalePrice_usd": 184750.0,
+          "OverallQual": 10,
+          "SaleCondition": "Partial",
+          "Neighborhood": "Edwards"
+        },
+        {
+          "GrLivArea": 4316,
+          "SalePrice_usd": 755000.0,
+          "OverallQual": 10,
+          "SaleCondition": "Normal",
+          "Neighborhood": "NoRidge"
+        },
+        {
+          "GrLivArea": 4476,
+          "SalePrice_usd": 745000.0,
+          "OverallQual": 10,
+          "SaleCondition": "Abnorml",
+          "Neighborhood": "NoRidge"
+        }
+      ],
+      "kept_in_training": true,
+      "n_log_target_abs_z_gt_3": 7,
+      "max_LotArea": 215245,
+      "median_LotArea": 9495.0
+    }
+  },
+  "preprocessing": {
+    "structural_na_step": "stateless FunctionTransformer: NaN -> 'None' in Alley, BsmtQual, BsmtCond, BsmtExposure, BsmtFinType1, BsmtFinType2, FireplaceQu, GarageType, GarageFinish, GarageQual, GarageCond, PoolQC, Fence, MiscFeature",
+    "numeric": "SimpleImputer(median) + StandardScaler for linear models; SimpleImputer(median) only for trees (fit on training folds only)",
+    "categorical": "SimpleImputer(constant='Missing') + OneHotEncoder(handle_unknown='ignore', min_frequency=10)",
+    "n_features_after_preprocessing_linear": 258
+  },
+  "tuning": {
+    "Ridge": {
+      "alpha_grid": {
+        "min": 0.01,
+        "max": 1000.0,
+        "n": 21,
+        "spacing": "logarithmic"
+      },
+      "best_alpha": 5.623413,
+      "best_alpha_at_grid_edge": false,
+      "cv_rmse_usd_mean": 30719.945611,
+      "cv_rmse_usd_std": 15765.575425,
+      "cv_rmse_curve_usd": [
+        32674.668346,
+        32634.833803,
+        32574.904091,
+        32483.59575,
+        32347.214787,
+        32152.955747,
+        31899.342361,
+        31603.005474,
+        31296.427736,
+        31019.915903,
+        30814.58994,
+        30719.945611,
+        30765.618106,
+        30947.859159,
+        31214.778438,
+        31493.659096,
+        31753.528554,
+        32069.607714,
+        32665.029628,
+        33935.27826,
+        36462.279596
+      ]
+    },
+    "Lasso": {
+      "alpha_grid": {
+        "min": 3.2e-05,
+        "max": 0.316228,
+        "n": 21,
+        "spacing": "logarithmic"
+      },
+      "best_alpha": 0.000316,
+      "best_alpha_at_grid_edge": false,
+      "cv_rmse_usd_mean": 31350.252513,
+      "cv_rmse_usd_std": 16365.716,
+      "cv_rmse_curve_usd": [
+        32441.743228,
+        32183.751511,
+        31842.848428,
+        31586.287225,
+        31423.593887,
+        31350.252513,
+        31647.901811,
+        32177.89963,
+        32950.682173,
+        33614.645284,
+        34050.478915,
+        34683.170155,
+        34670.76327,
+        34813.239187,
+        35241.134475,
+        36321.642627,
+        38809.410393,
+        43557.265105,
+        52328.01261,
+        65415.450159,
+        81903.470519
+      ]
+    },
+    "RandomForest": {
+      "grid": {
+        "max_features": [
+          0.33,
+          1.0
+        ],
+        "min_samples_leaf": [
+          1,
+          3
+        ]
+      },
+      "n_estimators": 100,
+      "best_params": {
+        "n_estimators": 100,
+        "max_features": 0.33,
+        "min_samples_leaf": 1
+      },
+      "cv_rmse_usd_mean": 32663.982753,
+      "cv_rmse_usd_std": 5109.571318,
+      "all_configs": [
+        {
+          "max_features": 0.33,
+          "min_samples_leaf": 1,
+          "cv_rmse_usd_mean": 32663.982753
+        },
+        {
+          "max_features": 0.33,
+          "min_samples_leaf": 3,
+          "cv_rmse_usd_mean": 33549.889595
+        },
+        {
+          "max_features": 1.0,
+          "min_samples_leaf": 1,
+          "cv_rmse_usd_mean": 33217.066789
+        },
+        {
+          "max_features": 1.0,
+          "min_samples_leaf": 3,
+          "cv_rmse_usd_mean": 34040.042606
+        }
+      ]
+    }
+  },
+  "complexity_curve": {
+    "model": "DecisionTreeRegressor (log1p target, tree preprocessor, random_state=42)",
+    "parameter": "max_depth",
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "train_rmse_usd": [
+      64122.62367,
+      52510.858839,
+      44235.708761,
+      35511.008831,
+      29739.800888,
+      24615.101602,
+      19339.105626,
+      14819.90381,
+      11189.136407,
+      7902.279444,
+      5562.267915,
+      4027.149544,
+      2801.129291,
+      1942.195875,
+      1273.567683
+    ],
+    "val_rmse_usd": [
+      57315.369338,
+      48450.879692,
+      42403.617097,
+      38809.209381,
+      35732.384882,
+      37802.874912,
+      39642.185657,
+      40293.421198,
+      42404.489934,
+      41312.703678,
+      38858.140824,
+      42701.917131,
+      41797.578956,
+      39994.06439,
+      41668.235949
+    ],
+    "cv_rmse_mean_usd": [
+      63918.138145,
+      53670.049905,
+      47068.180615,
+      42523.4761,
+      42333.527315,
+      43192.14876,
+      43186.688446,
+      43438.349597,
+      44250.318545,
+      42494.514171,
+      44210.784386,
+      43589.408054,
+      43966.643526,
+      43382.790521,
+      43884.959086
+    ],
+    "cv_rmse_std_usd": [
+      6797.705643,
+      5125.673743,
+      3452.975014,
+      4018.004223,
+      4459.223895,
+      6812.443404,
+      4936.447936,
+      4938.570507,
+      5101.995147,
+      4772.899089,
+      5226.360146,
+      6089.261839,
+      4922.25264,
+      5708.31744,
+      3947.711517
+    ],
+    "cv_train_rmse_mean_usd": [
+      64086.21689,
+      52050.789035,
+      43534.865793,
+      34620.273636,
+      29181.35462,
+      23334.294021,
+      17767.873166,
+      12922.507043,
+      9400.00554,
+      6759.207309,
+      4712.067554,
+      3297.546416,
+      2417.495594,
+      1653.215514,
+      1022.163267
+    ],
+    "best_depth_by_cv": 5,
+    "best_depth_by_val": 5,
+    "cv_rmse_at_best_depth": 42333.527315,
+    "val_rmse_at_best_cv_depth": 35732.384882,
+    "cv_rmse_folds_at_best_depth_usd": [
+      38175.140631,
+      40300.798495,
+      42140.482688,
+      50891.388122,
+      40159.826638
+    ],
+    "figure": "results/figures/fig_q3_complexity_curve.png"
+  },
+  "models": {
+    "Dummy": {
+      "params": {},
+      "cv_rmse_usd_mean": 84422.059477,
+      "cv_rmse_usd_std": 7228.369367,
+      "cv_rmse_usd_folds": [
+        72757.250528,
+        88615.311285,
+        79771.155581,
+        87984.535091,
+        92982.044901
+      ],
+      "train": {
+        "n": 876,
+        "mae": 57031.835784,
+        "rmse": 84667.830881,
+        "r2": -0.032282,
+        "rmse_log": 0.405781,
+        "max_abs_residual": 587235.107036
+      },
+      "val": {
+        "n": 292,
+        "mae": 56054.154853,
+        "rmse": 79722.401302,
+        "r2": -0.027527,
+        "rmse_log": 0.392702,
+        "max_abs_residual": 443892.107036
+      },
+      "fit_time_s": 0.090866
+    },
+    "OLS": {
+      "params": {},
+      "cv_rmse_usd_mean": 33670.837968,
+      "cv_rmse_usd_std": 12215.762495,
+      "cv_rmse_usd_folds": [
+        27347.291441,
+        27535.736202,
+        25105.944044,
+        57860.0628,
+        30505.155354
+      ],
+      "train": {
+        "n": 876,
+        "mae": 12128.886534,
+        "rmse": 19405.426386,
+        "r2": 0.945774,
+        "rmse_log": 0.095059,
+        "max_abs_residual": 259613.958451
+      },
+      "val": {
+        "n": 292,
+        "mae": 17125.951049,
+        "rmse": 26440.939822,
+        "r2": 0.886972,
+        "rmse_log": 0.132305,
+        "max_abs_residual": 148158.12309
+      },
+      "fit_time_s": 0.104331
+    },
+    "Ridge": {
+      "params": {
+        "alpha": 5.623413
+      },
+      "cv_rmse_usd_mean": 30719.945611,
+      "cv_rmse_usd_std": 15765.575425,
+      "cv_rmse_usd_folds": [
+        22281.105837,
+        26640.739592,
+        23122.25931,
+        61930.432392,
+        19625.190922
+      ],
+      "train": {
+        "n": 876,
+        "mae": 12400.019626,
+        "rmse": 21222.542014,
+        "r2": 0.935143,
+        "rmse_log": 0.099,
+        "max_abs_residual": 339329.168709
+      },
+      "val": {
+        "n": 292,
+        "mae": 15283.245048,
+        "rmse": 23253.640352,
+        "r2": 0.912579,
+        "rmse_log": 0.116607,
+        "max_abs_residual": 139108.089568
+      },
+      "fit_time_s": 0.080917
+    },
+    "Lasso": {
+      "params": {
+        "alpha": 0.000316
+      },
+      "cv_rmse_usd_mean": 31350.252513,
+      "cv_rmse_usd_std": 16365.716,
+      "cv_rmse_usd_folds": [
+        23464.587925,
+        26276.547353,
+        22910.219377,
+        63856.555359,
+        20243.352549
+      ],
+      "train": {
+        "n": 876,
+        "mae": 12479.456959,
+        "rmse": 21501.594502,
+        "r2": 0.933426,
+        "rmse_log": 0.099618,
+        "max_abs_residual": 354409.470945
+      },
+      "val": {
+        "n": 292,
+        "mae": 14885.367771,
+        "rmse": 23151.44956,
+        "r2": 0.913346,
+        "rmse_log": 0.115043,
+        "max_abs_residual": 137540.698857
+      },
+      "fit_time_s": 0.134006
+    },
+    "DecisionTree": {
+      "params": {
+        "max_depth": 5
+      },
+      "cv_rmse_usd_mean": 42333.527315,
+      "cv_rmse_usd_std": 4459.223895,
+      "cv_rmse_usd_folds": [
+        38175.140631,
+        40300.798495,
+        42140.482688,
+        50891.388122,
+        40159.826638
+      ],
+      "train": {
+        "n": 876,
+        "mae": 20382.064745,
+        "rmse": 29739.800888,
+        "r2": 0.872639,
+        "rmse_log": 0.148684,
+        "max_abs_residual": 200130.726104
+      },
+      "val": {
+        "n": 292,
+        "mae": 24669.976187,
+        "rmse": 35732.384882,
+        "r2": 0.793578,
+        "rmse_log": 0.174471,
+        "max_abs_residual": 226776.273896
+      },
+      "fit_time_s": 0.086341
+    },
+    "RandomForest": {
+      "params": {
+        "n_estimators": 100,
+        "max_features": 0.33,
+        "min_samples_leaf": 1
+      },
+      "cv_rmse_usd_mean": 32663.982753,
+      "cv_rmse_usd_std": 5109.571318,
+      "cv_rmse_usd_folds": [
+        25697.097376,
+        36928.615566,
+        30489.972406,
+        39960.031426,
+        30244.196989
+      ],
+      "train": {
+        "n": 876,
+        "mae": 6784.052668,
+        "rmse": 12134.507132,
+        "r2": 0.978797,
+        "rmse_log": 0.053938,
+        "max_abs_residual": 114571.326534
+      },
+      "val": {
+        "n": 292,
+        "mae": 15682.942659,
+        "rmse": 24145.681262,
+        "r2": 0.905743,
+        "rmse_log": 0.122202,
+        "max_abs_residual": 161513.398275
+      },
+      "fit_time_s": 0.544086
+    }
+  },
+  "ols_extreme_predictions": {
+    "train": {
+      "n_outside_half_min_to_twice_max_train_price": 0,
+      "n_off_by_factor_e_or_more": 0,
+      "min_pred_usd": 47473.663597,
+      "max_pred_usd": 751151.207311
+    },
+    "val": {
+      "n_outside_half_min_to_twice_max_train_price": 0,
+      "n_off_by_factor_e_or_more": 0,
+      "min_pred_usd": 56364.986047,
+      "max_pred_usd": 463498.87691
+    },
+    "bounds_usd": [
+      17450.0,
+      1510000.0
+    ]
+  },
+  "cv_outlier_fold_diagnostic": {
+    "rule": "GrLivArea > 4000 and SalePrice < 300,000 USD (training rows)",
+    "n_rows": 1,
+    "rows": [
+      {
+        "train_position": 317,
+        "GrLivArea": 4676,
+        "SalePrice_usd": 184750.0,
+        "cv_fold_index": 3
+      }
+    ],
+    "per_model_fold_rmse_usd": {
+      "OLS": [
+        27347.291441,
+        27535.736202,
+        25105.944044,
+        57860.0628,
+        30505.155354
+      ],
+      "Ridge": [
+        22281.105837,
+        26640.739592,
+        23122.25931,
+        61930.432392,
+        19625.190922
+      ],
+      "Lasso": [
+        23464.587925,
+        26276.547353,
+        22910.219377,
+        63856.555359,
+        20243.352549
+      ],
+      "DecisionTree": [
+        38175.140631,
+        40300.798495,
+        42140.482688,
+        50891.388122,
+        40159.826638
+      ],
+      "RandomForest": [
+        25697.097376,
+        36928.615566,
+        30489.972406,
+        39960.031426,
+        30244.196989
+      ]
+    }
+  },
+  "ridge_lasso": {
+    "n_features_after_preprocessing": 258,
+    "n_numeric_features": 35,
+    "n_onehot_features": 223,
+    "lasso_alpha": 0.000316,
+    "ridge_alpha": 5.623413,
+    "lasso_n_nonzero": 142,
+    "lasso_n_zero": 116,
+    "lasso_n_zero_numeric": 4,
+    "lasso_n_zero_onehot": 112,
+    "ridge_n_exact_zero": 0,
+    "l2_norm": {
+      "ols": 0.836289,
+      "ridge": 0.431345,
+      "lasso": 0.528381
+    },
+    "max_abs_coef": {
+      "ols": 0.294966,
+      "ridge": 0.124919,
+      "lasso": 0.286248
+    },
+    "top10_abs_lasso": [
+      {
+        "feature": "MSZoning_infrequent_sklearn",
+        "lasso_coef": -0.286248
+      },
+      {
+        "feature": "Neighborhood_StoneBr",
+        "lasso_coef": 0.144989
+      },
+      {
+        "feature": "Condition2_Norm",
+        "lasso_coef": 0.137058
+      },
+      {
+        "feature": "Neighborhood_Crawfor",
+        "lasso_coef": 0.120455
+      },
+      {
+        "feature": "Neighborhood_MeadowV",
+        "lasso_coef": -0.117963
+      },
+      {
+        "feature": "Functional_infrequent_sklearn",
+        "lasso_coef": -0.097348
+      },
+      {
+        "feature": "GrLivArea",
+        "lasso_coef": 0.094596
+      },
+      {
+        "feature": "Condition1_infrequent_sklearn",
+        "lasso_coef": -0.093798
+      },
+      {
+        "feature": "SaleType_infrequent_sklearn",
+        "lasso_coef": 0.079607
+      },
+      {
+        "feature": "LandContour_Bnk",
+        "lasso_coef": -0.078707
+      }
+    ],
+    "correlated_pairs": [
+      {
+        "pair": "GarageCars / GarageArea",
+        "pearson_r_train": 0.898824,
+        "ols": {
+          "GarageCars": 0.015868,
+          "GarageArea": 0.031291
+        },
+        "ridge": {
+          "GarageCars": 0.018885,
+          "GarageArea": 0.026935
+        },
+        "lasso": {
+          "GarageCars": 0.015311,
+          "GarageArea": 0.030958
+        },
+        "lasso_zeroed": []
+      },
+      {
+        "pair": "GrLivArea / TotRmsAbvGrd",
+        "pearson_r_train": 0.827384,
+        "ols": {
+          "GrLivArea": 0.05215,
+          "TotRmsAbvGrd": 0.013884
+        },
+        "ridge": {
+          "GrLivArea": 0.053835,
+          "TotRmsAbvGrd": 0.01513
+        },
+        "lasso": {
+          "GrLivArea": 0.094596,
+          "TotRmsAbvGrd": 0.014347
+        },
+        "lasso_zeroed": []
+      },
+      {
+        "pair": "TotalBsmtSF / 1stFlrSF",
+        "pearson_r_train": 0.817751,
+        "ols": {
+          "TotalBsmtSF": 0.027552,
+          "1stFlrSF": 0.037792
+        },
+        "ridge": {
+          "TotalBsmtSF": 0.028318,
+          "1stFlrSF": 0.035434
+        },
+        "lasso": {
+          "TotalBsmtSF": 0.03402,
+          "1stFlrSF": 0.005993
+        },
+        "lasso_zeroed": []
+      },
+      {
+        "pair": "YearBuilt / GarageYrBlt",
+        "pearson_r_train": 0.81231,
+        "ols": {
+          "YearBuilt": 0.052984,
+          "GarageYrBlt": -0.016927
+        },
+        "ridge": {
+          "YearBuilt": 0.055151,
+          "GarageYrBlt": -0.01282
+        },
+        "lasso": {
+          "YearBuilt": 0.05467,
+          "GarageYrBlt": -0.012758
+        },
+        "lasso_zeroed": []
+      }
+    ],
+    "coefficient_units": "change in log1p(SalePrice) per 1 SD (numeric) or per category membership (one-hot)"
+  },
+  "coefficient_paths": {
+    "features": [
+      "GarageCars",
+      "GarageArea",
+      "GrLivArea",
+      "TotRmsAbvGrd",
+      "TotalBsmtSF",
+      "1stFlrSF",
+      "YearBuilt",
+      "GarageYrBlt"
+    ],
+    "ridge_alphas": [
+      0.01,
+      0.017783,
+      0.031623,
+      0.056234,
+      0.1,
+      0.177828,
+      0.316228,
+      0.562341,
+      1.0,
+      1.778279,
+      3.162278,
+      5.623413,
+      10.0,
+      17.782794,
+      31.622777,
+      56.234133,
+      100.0,
+      177.827941,
+      316.227766,
+      562.341325,
+      1000.0
+    ],
+    "lasso_alphas_descending": [
+      0.316228,
+      0.199526,
+      0.125893,
+      0.079433,
+      0.050119,
+      0.031623,
+      0.019953,
+      0.012589,
+      0.007943,
+      0.005012,
+      0.003162,
+      0.001995,
+      0.001259,
+      0.000794,
+      0.000501,
+      0.000316,
+      0.0002,
+      0.000126,
+      7.9e-05,
+      5e-05,
+      3.2e-05
+    ],
+    "lasso_alpha_where_feature_first_nonzero": {
+      "GarageCars": 0.125893,
+      "GarageArea": 0.125893,
+      "GrLivArea": 0.199526,
+      "TotRmsAbvGrd": 0.012589,
+      "TotalBsmtSF": 0.125893,
+      "1stFlrSF": 0.005012,
+      "YearBuilt": 0.079433,
+      "GarageYrBlt": 0.001995
+    }
+  },
+  "selection": {
+    "rule": "lowest validation RMSE (USD) among non-dummy models; fitted on train only, then frozen",
+    "candidates": [
+      "OLS",
+      "Ridge",
+      "Lasso",
+      "DecisionTree",
+      "RandomForest"
+    ],
+    "val_rmse_usd": {
+      "OLS": 26440.939822,
+      "Ridge": 23253.640352,
+      "Lasso": 23151.44956,
+      "DecisionTree": 35732.384882,
+      "RandomForest": 24145.681262
+    },
+    "selected_model": "Lasso",
+    "selected_params": {
+      "alpha": 0.000316
+    },
+    "decided_before_test_access": true
+  },
+  "large_residuals": {
+    "model": "Lasso",
+    "n_exported": 10,
+    "n_under_predicted": 7,
+    "n_over_predicted": 3,
+    "sum_abs_residual_top_share_of_total_pct": 19.85428,
+    "squared_error_top_share_of_total_pct": 52.612331,
+    "sale_condition_counts_top": {
+      "Partial": 5,
+      "Normal": 4,
+      "Abnorml": 1
+    },
+    "sale_condition_counts_all_val": {
+      "Normal": 234,
+      "Partial": 27,
+      "Abnorml": 22,
+      "Family": 5,
+      "Alloca": 3,
+      "AdjLand": 1
+    },
+    "median_GrLivArea_top": 2063.0,
+    "median_GrLivArea_all_val": 1465.0,
+    "median_OverallQual_top": 8.0,
+    "median_OverallQual_all_val": 6.0,
+    "n_top_with_GrLivArea_gt_4000": 0,
+    "val_residual_mean_usd": 771.680218,
+    "val_residual_std_usd": 23138.585228
+  },
+  "outputs": [
+    "results/figures/fig_q3_target_corr.png",
+    "results/figures/fig_q3_complexity_curve.png",
+    "results/figures/fig_q3_ridge_lasso_coefs.png",
+    "results/figures/fig_q3_residuals.png",
+    "results/tables/q3_model_comparison.csv",
+    "results/tables/q3_ridge_lasso_coefs.csv",
+    "results/tables/q3_large_residuals.csv",
+    "results/q3_results.json"
+  ],
+  "notes": [
+    "All audit statistics use the 876 training rows only; validation and test rows are not inspected.",
+    "Structural NAs (feature absent) become the category 'None' through a stateless step; true missing values (LotFrontage, MasVnrArea, MasVnrType, Electrical) are imputed with statistics learned on training folds only.",
+    "GarageYrBlt NA means 'no garage'; GarageType='None' already encodes this, so the year is median-imputed inside the pipeline.",
+    "MSSubClass is a dwelling-type code and is treated as categorical (see data_utils).",
+    "The log1p target reduces right skew; metrics are reported in USD after expm1, so RMSE is dominated by expensive houses.",
+    "Outliers (GrLivArea > 4000) are kept in training to show their effect; no rows are removed.",
+    "Ridge/Lasso alpha and the RF grid are chosen by 5-fold CV RMSE (USD) on training rows; the validation set is only used to compare the tuned models and to pick the final model.",
+    "OLS uses the full one-hot design (no dropped level) and lstsq's minimum-norm solution; its coefficients on collinear dummies are not individually interpretable.",
+    "The DecisionTree depth is the depth with the lowest 5-fold CV RMSE on the complexity curve.",
+    "The selected model is the train-fitted object; it is not refit on train+validation before the single test evaluation."
+  ],
+  "test_evaluation": {
+    "model": "Lasso",
+    "params": {
+      "alpha": 0.000316
+    },
+    "n_test": 292,
+    "metrics": {
+      "n": 292,
+      "mae": 18400.771259,
+      "rmse": 96609.967842,
+      "r2": -1.08489,
+      "rmse_log": 0.188105,
+      "max_abs_residual": 1623785.611578
+    },
+    "val_metrics_same_model": {
+      "n": 292,
+      "mae": 14885.367771,
+      "rmse": 23151.44956,
+      "r2": 0.913346,
+      "rmse_log": 0.115043,
+      "max_abs_residual": 137540.698857
+    },
+    "accessed_once": true,
+    "diagnostics": {
+      "note": "Computed from the single set of test predictions to explain the headline numbers; the model and its hyperparameters were fixed before the test rows were loaded and were not changed afterwards.",
+      "median_abs_error_usd": 10065.404177,
+      "largest_abs_residual_row": {
+        "ames_id": 1299,
+        "GrLivArea": 5642,
+        "TotalBsmtSF": 6110,
+        "OverallQual": 10,
+        "SaleCondition": "Partial",
+        "Neighborhood": "Edwards",
+        "actual_usd": 160000.0,
+        "predicted_usd": 1783785.611578,
+        "residual_usd": -1623785.611578
+      },
+      "share_of_test_squared_error_from_largest_row_pct": 96.745473,
+      "metrics_without_largest_row_diagnostic_only": {
+        "n": 291,
+        "mae": 12883.984866,
+        "rmse": 17458.65676,
+        "r2": 0.932134,
+        "rmse_log": 0.124596,
+        "max_abs_residual": 92766.64938
+      },
+      "top5_abs_residuals_usd": [
+        1623785.611578,
+        92766.64938,
+        75960.813528,
+        47215.511939,
+        46478.978999
+      ],
+      "n_test_rows_GrLivArea_gt_4000": 1
+    }
+  },
+  "runtime_seconds": 16.492924
+}

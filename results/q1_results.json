@@ -1,0 +1,554 @@
+{
+  "question": "Q1",
+  "title": "Data audit, sampling design, leakage-safe preprocessing and leakage demonstration",
+  "runtime_seconds": 6.448258,
+  "seed": 42,
+  "outputs": [
+    "results/tables/q1_dataset_audit.csv",
+    "results/tables/q1_sampling_comparison.csv",
+    "results/tables/q1_leakage_demo.csv",
+    "results/figures/fig_q1_protocol.png",
+    "results/figures/fig_q1_sampling.png",
+    "results/q1_results.json"
+  ],
+  "dataset": {
+    "domain": "1994 US Census extract (UCI Adult / OpenML 1590): predict whether a person's annual income exceeds USD 50,000",
+    "target": "income class; positive class 1 = '>50K', negative class 0 = '<=50K'",
+    "n_raw_rows": 48842,
+    "n_raw_features": 14,
+    "n_raw_numeric_features": 6,
+    "n_raw_categorical_features": 8,
+    "n_exact_duplicates_raw": 52,
+    "n_after_dedup": 48790,
+    "n_sampled": 15000,
+    "sampling": "simple random sample without replacement, random_state=42",
+    "dropped_columns": [
+      "fnlwgt",
+      "education"
+    ],
+    "n_model_features": 12,
+    "numeric_features": [
+      "age",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical_features": [
+      "workclass",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ],
+    "class_counts_raw": {
+      "<=50K": 37155,
+      ">50K": 11687
+    },
+    "class_pct_raw": {
+      "<=50K": 76.071823,
+      ">50K": 23.928177
+    },
+    "class_counts_sample": {
+      "<=50K": 11358,
+      ">50K": 3642
+    },
+    "class_pct_sample": {
+      "<=50K": 75.72,
+      ">50K": 24.28
+    },
+    "imbalance_ratio_sample_majority_to_minority": 3.118616,
+    "missing_cells_raw": {
+      "workclass": 2799,
+      "occupation": 2809,
+      "native-country": 857
+    },
+    "missing_cells_sample": {
+      "workclass": 851,
+      "occupation": 854,
+      "native-country": 251
+    },
+    "rows_with_any_missing_sample": 1093,
+    "pct_rows_with_any_missing_sample": 7.286667,
+    "missing_encoding": "'?' in the original UCI files; OpenML stores these as NaN"
+  },
+  "audit_findings": {
+    "age_max": 90,
+    "age_eq_90_count_sample": 21,
+    "capital_gain_99999_count_sample": 63,
+    "capital_gain_99999_count_raw": 244,
+    "capital_gain_pct_zero_sample": 91.833333,
+    "capital_loss_pct_zero_sample": 95.2,
+    "capital_gain_skewness_sample": 12.529631,
+    "capital_loss_skewness_sample": 4.47269,
+    "hours_per_week_eq_99_count_sample": 38,
+    "hours_per_week_min_sample": 1,
+    "education_maps_one_to_one_to_education_num": true,
+    "workclass_and_occupation_both_missing_sample": 851,
+    "occupation_missing_but_workclass_present_sample": 3,
+    "workclass_of_rows_with_only_occupation_missing": {
+      "Never-worked": 3
+    },
+    "train_positive_rate_occupation_missing_pct": 11.434109,
+    "train_positive_rate_occupation_present_pct": 25.070721,
+    "train_n_occupation_missing": 516,
+    "cramers_v_relationship_sex": 0.653868,
+    "cramers_v_relationship_marital_status": 0.489587,
+    "pct_husband_rows_male": 100.0,
+    "pct_wife_rows_female": 100.0,
+    "native_country_levels_raw": 41,
+    "native_country_levels_sample": 40,
+    "native_country_united_states_pct_sample": 89.94,
+    "fnlwgt_abs_corr_with_target_sample": 0.014064
+  },
+  "splits": {
+    "dataset": "classification",
+    "seed": 42,
+    "ratios": {
+      "train": 0.6,
+      "val": 0.2,
+      "test": 0.2
+    },
+    "stratification": "stratified on the binary target",
+    "n_total": 15000,
+    "sizes": {
+      "train": 9000,
+      "val": 3000,
+      "test": 3000
+    },
+    "sha256": {
+      "train": "665326938109c33a140410184a1643bf78f1e8bdb6a1a889f12dab8f6f3137b8",
+      "val": "412034266e3146ff135fe1eec8d65011ed7f96ff0b70b0d148cb9b1a33fa5f62",
+      "test": "acbe0d1114418b5b77628330d08d18d956877dd836f557f4a1ba52dfb454a3a8"
+    },
+    "class_counts": {
+      "train": {
+        "0": 6814,
+        "1": 2186
+      },
+      "val": {
+        "0": 2272,
+        "1": 728
+      },
+      "test": {
+        "0": 2272,
+        "1": 728
+      }
+    },
+    "positive_rate": {
+      "train": 0.242889,
+      "val": 0.242667,
+      "test": 0.242667
+    }
+  },
+  "sampling_study": {
+    "n_seeds": 200,
+    "seeds": "0..199",
+    "scenarios": {
+      "full_sample": "the 15,000-row modelling sample split 60/20/20",
+      "small_n": "a fresh random 500-row subsample per seed, split 60/20/20 (the same subsample is used for both methods)"
+    },
+    "overall_minority_share_full_sample": 0.2428,
+    "metrics": {
+      "abs_dev_pp": "|minority share in split - minority share of the scenario's data| in percentage points",
+      "female_rate_abs_dev_pp": "same deviation for the >50K rate among sex=Female rows (a subgroup that stratification on y does not control)",
+      "pct_seeds_level_unseen_in_train": "% of seeds where the split contains a category level of some categorical feature that never appears in train",
+      "pct_seeds_missing_train_level": "% of seeds where at least one category level seen in train has zero rows in the split",
+      "mean_n_levels_unseen_in_train": "mean number of category levels (summed over the 7 categorical features) present in the split but absent from train",
+      "mean_n_train_levels_absent": "mean number of category levels present in train but with zero rows in the split"
+    },
+    "n_category_levels_total_full_sample": 85,
+    "by_scenario_method_split": {
+      "full_sample|stratified|train": {
+        "n_split_rows": 9000,
+        "mean_abs_dev_pp": 0.0054,
+        "p95_abs_dev_pp": 0.0089,
+        "max_abs_dev_pp": 0.0089,
+        "mean_female_rate_abs_dev_pp": 0.2488,
+        "pct_seeds_level_unseen_in_train": null,
+        "pct_seeds_missing_train_level": null,
+        "mean_n_levels_unseen_in_train": null,
+        "mean_n_train_levels_absent": null
+      },
+      "full_sample|stratified|val": {
+        "n_split_rows": 3000,
+        "mean_abs_dev_pp": 0.0168,
+        "p95_abs_dev_pp": 0.02,
+        "max_abs_dev_pp": 0.02,
+        "mean_female_rate_abs_dev_pp": 0.6341,
+        "pct_seeds_level_unseen_in_train": 29.0,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 0.325,
+        "mean_n_train_levels_absent": 4.245
+      },
+      "full_sample|stratified|test": {
+        "n_split_rows": 3000,
+        "mean_abs_dev_pp": 0.0133,
+        "p95_abs_dev_pp": 0.0133,
+        "max_abs_dev_pp": 0.0133,
+        "mean_female_rate_abs_dev_pp": 0.6103,
+        "pct_seeds_level_unseen_in_train": 28.0,
+        "pct_seeds_missing_train_level": 99.0,
+        "mean_n_levels_unseen_in_train": 0.3,
+        "mean_n_train_levels_absent": 4.435
+      },
+      "full_sample|random|train": {
+        "n_split_rows": 9000,
+        "mean_abs_dev_pp": 0.2192,
+        "p95_abs_dev_pp": 0.5324,
+        "max_abs_dev_pp": 0.8311,
+        "mean_female_rate_abs_dev_pp": 0.285,
+        "pct_seeds_level_unseen_in_train": null,
+        "pct_seeds_missing_train_level": null,
+        "mean_n_levels_unseen_in_train": null,
+        "mean_n_train_levels_absent": null
+      },
+      "full_sample|random|val": {
+        "n_split_rows": 3000,
+        "mean_abs_dev_pp": 0.5554,
+        "p95_abs_dev_pp": 1.3467,
+        "max_abs_dev_pp": 2.2133,
+        "mean_female_rate_abs_dev_pp": 0.7217,
+        "pct_seeds_level_unseen_in_train": 22.0,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 0.255,
+        "mean_n_train_levels_absent": 4.39
+      },
+      "full_sample|random|test": {
+        "n_split_rows": 3000,
+        "mean_abs_dev_pp": 0.5577,
+        "p95_abs_dev_pp": 1.3547,
+        "max_abs_dev_pp": 1.7133,
+        "mean_female_rate_abs_dev_pp": 0.6855,
+        "pct_seeds_level_unseen_in_train": 19.5,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 0.23,
+        "mean_n_train_levels_absent": 4.285
+      },
+      "small_n|stratified|train": {
+        "n_split_rows": 300,
+        "mean_abs_dev_pp": 0.1167,
+        "p95_abs_dev_pp": 0.2667,
+        "max_abs_dev_pp": 0.2667,
+        "mean_female_rate_abs_dev_pp": 1.3431,
+        "pct_seeds_level_unseen_in_train": null,
+        "pct_seeds_missing_train_level": null,
+        "mean_n_levels_unseen_in_train": null,
+        "mean_n_train_levels_absent": null
+      },
+      "small_n|stratified|val": {
+        "n_split_rows": 100,
+        "mean_abs_dev_pp": 0.265,
+        "p95_abs_dev_pp": 0.6,
+        "max_abs_dev_pp": 0.6,
+        "mean_female_rate_abs_dev_pp": 3.2863,
+        "pct_seeds_level_unseen_in_train": 97.5,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 3.34,
+        "mean_n_train_levels_absent": 13.685
+      },
+      "small_n|stratified|test": {
+        "n_split_rows": 100,
+        "mean_abs_dev_pp": 0.229,
+        "p95_abs_dev_pp": 0.4,
+        "max_abs_dev_pp": 0.4,
+        "mean_female_rate_abs_dev_pp": 3.3981,
+        "pct_seeds_level_unseen_in_train": 98.5,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 3.335,
+        "mean_n_train_levels_absent": 13.385
+      },
+      "small_n|random|train": {
+        "n_split_rows": 300,
+        "mean_abs_dev_pp": 1.2513,
+        "p95_abs_dev_pp": 3.0667,
+        "max_abs_dev_pp": 3.9333,
+        "mean_female_rate_abs_dev_pp": 1.6456,
+        "pct_seeds_level_unseen_in_train": null,
+        "pct_seeds_missing_train_level": null,
+        "mean_n_levels_unseen_in_train": null,
+        "mean_n_train_levels_absent": null
+      },
+      "small_n|random|val": {
+        "n_split_rows": 100,
+        "mean_abs_dev_pp": 2.947,
+        "p95_abs_dev_pp": 7.41,
+        "max_abs_dev_pp": 9.2,
+        "mean_female_rate_abs_dev_pp": 3.9862,
+        "pct_seeds_level_unseen_in_train": 97.5,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 3.07,
+        "mean_n_train_levels_absent": 14.24
+      },
+      "small_n|random|test": {
+        "n_split_rows": 100,
+        "mean_abs_dev_pp": 3.231,
+        "p95_abs_dev_pp": 7.6,
+        "max_abs_dev_pp": 12.0,
+        "mean_female_rate_abs_dev_pp": 4.2305,
+        "pct_seeds_level_unseen_in_train": 96.5,
+        "pct_seeds_missing_train_level": 100.0,
+        "mean_n_levels_unseen_in_train": 2.935,
+        "mean_n_train_levels_absent": 13.89
+      }
+    }
+  },
+  "preprocessor": {
+    "fit_on": "training partition only (9000 rows); applied unchanged to validation",
+    "numeric_steps": "SimpleImputer(median) -> StandardScaler",
+    "categorical_steps": "SimpleImputer(constant='Missing') -> OneHotEncoder(handle_unknown='ignore')",
+    "n_input_features": 12,
+    "n_output_features": 90,
+    "n_numeric_output": 5,
+    "n_onehot_output": 85,
+    "output_columns_per_input_feature": {
+      "age": 1,
+      "education-num": 1,
+      "capital-gain": 1,
+      "capital-loss": 1,
+      "hours-per-week": 1,
+      "workclass": 9,
+      "marital-status": 7,
+      "occupation": 15,
+      "relationship": 6,
+      "race": 5,
+      "sex": 2,
+      "native-country": 41
+    },
+    "n_val_rows_with_level_unseen_in_train": 0,
+    "val_levels_unseen_in_train": {}
+  },
+  "leakage_demo": {
+    "model": "LogisticRegression(C=1.0, max_iter=2000)",
+    "cv": "5-fold StratifiedKFold(shuffle=True, random_state=42) on the 9000 training rows; identical folds for every pipeline",
+    "honest_score": "model refit on all training rows, scored once on the 3000 validation rows",
+    "threshold": "0.5 on P(>50K) for macro-F1",
+    "definitions": {
+      "cv_inflation": "CV mean of the pipeline minus CV mean of its matched VALID reference (same folds)",
+      "optimism": "CV mean minus honest validation score of the same pipeline"
+    },
+    "selected_features_valid_selectk_full_train": [
+      "num__age",
+      "num__education-num",
+      "num__capital-gain",
+      "num__hours-per-week",
+      "cat__marital-status_Married-civ-spouse",
+      "cat__marital-status_Never-married",
+      "cat__occupation_Exec-managerial",
+      "cat__relationship_Husband",
+      "cat__relationship_Own-child",
+      "cat__sex_Male"
+    ],
+    "target_feature_group_stats": {
+      "group_definition": "occupation x education-num x marital-status x sex x age_decade",
+      "n_groups_train": 2377,
+      "pct_groups_singleton": 52.250736,
+      "pct_train_rows_in_singleton_groups": 13.8,
+      "median_group_size": 1.0,
+      "pct_val_rows_in_group_unseen_in_train": 13.9,
+      "leaky_feature_coef_after_scaling": 2.051731
+    },
+    "pipelines": {
+      "VALID_PIPELINE": {
+        "label": "VALID",
+        "leak_type": "none",
+        "description": "ColumnTransformer (impute, scale, one-hot) + LogisticRegression, all refit inside each CV fold",
+        "matched_valid_reference": "VALID_PIPELINE",
+        "cv_macro_f1_mean": 0.784372,
+        "cv_macro_f1_std": 0.015003,
+        "cv_roc_auc_mean": 0.905393,
+        "cv_roc_auc_std": 0.007546,
+        "val_macro_f1": 0.774775,
+        "val_roc_auc": 0.897546,
+        "cv_inflation_macro_f1": 0.0,
+        "cv_inflation_roc_auc": 0.0,
+        "folds_leaky_above_reference_macro_f1": "",
+        "optimism_macro_f1": 0.009597,
+        "optimism_roc_auc": 0.007847,
+        "cv_macro_f1_folds": [
+          0.809152,
+          0.77641,
+          0.785153,
+          0.769767,
+          0.781377
+        ],
+        "cv_roc_auc_folds": [
+          0.916185,
+          0.901177,
+          0.903883,
+          0.896597,
+          0.909122
+        ]
+      },
+      "INVALID_LEAKY_PIPELINE_A_PREPROCESS_BEFORE_CV": {
+        "label": "INVALID_LEAKY",
+        "leak_type": "A: unsupervised preprocessing",
+        "description": "Imputer/scaler/encoder fitted once on all 9,000 training rows, then CV of LogisticRegression",
+        "matched_valid_reference": "VALID_PIPELINE",
+        "cv_macro_f1_mean": 0.782678,
+        "cv_macro_f1_std": 0.014683,
+        "cv_roc_auc_mean": 0.905411,
+        "cv_roc_auc_std": 0.007578,
+        "val_macro_f1": 0.774775,
+        "val_roc_auc": 0.897546,
+        "cv_inflation_macro_f1": -0.001693,
+        "cv_inflation_roc_auc": 1.8e-05,
+        "folds_leaky_above_reference_macro_f1": 0,
+        "optimism_macro_f1": 0.007904,
+        "optimism_roc_auc": 0.007865,
+        "cv_macro_f1_folds": [
+          0.807514,
+          0.774597,
+          0.782512,
+          0.769767,
+          0.779002
+        ],
+        "cv_roc_auc_folds": [
+          0.916248,
+          0.901216,
+          0.903857,
+          0.89657,
+          0.909164
+        ]
+      },
+      "VALID_PIPELINE_SELECTK": {
+        "label": "VALID",
+        "leak_type": "none",
+        "description": "Preprocessing + SelectKBest(f_classif, k=10) + LogisticRegression inside each fold",
+        "matched_valid_reference": "VALID_PIPELINE_SELECTK",
+        "cv_macro_f1_mean": 0.764954,
+        "cv_macro_f1_std": 0.012037,
+        "cv_roc_auc_mean": 0.895314,
+        "cv_roc_auc_std": 0.008391,
+        "val_macro_f1": 0.759589,
+        "val_roc_auc": 0.888927,
+        "cv_inflation_macro_f1": 0.0,
+        "cv_inflation_roc_auc": 0.0,
+        "folds_leaky_above_reference_macro_f1": "",
+        "optimism_macro_f1": 0.005366,
+        "optimism_roc_auc": 0.006387,
+        "cv_macro_f1_folds": [
+          0.78172,
+          0.758657,
+          0.765084,
+          0.74959,
+          0.769719
+        ],
+        "cv_roc_auc_folds": [
+          0.907226,
+          0.888449,
+          0.895298,
+          0.886476,
+          0.899119
+        ]
+      },
+      "INVALID_LEAKY_PIPELINE_B_SELECTOR_BEFORE_CV": {
+        "label": "INVALID_LEAKY",
+        "leak_type": "B: supervised feature selection",
+        "description": "Preprocessing and SelectKBest(k=10) fitted on all training rows (uses their labels), then CV",
+        "matched_valid_reference": "VALID_PIPELINE_SELECTK",
+        "cv_macro_f1_mean": 0.764202,
+        "cv_macro_f1_std": 0.011635,
+        "cv_roc_auc_mean": 0.895308,
+        "cv_roc_auc_std": 0.008362,
+        "val_macro_f1": 0.759589,
+        "val_roc_auc": 0.888927,
+        "cv_inflation_macro_f1": -0.000752,
+        "cv_inflation_roc_auc": -5e-06,
+        "folds_leaky_above_reference_macro_f1": 0,
+        "optimism_macro_f1": 0.004613,
+        "optimism_roc_auc": 0.006381,
+        "cv_macro_f1_folds": [
+          0.780681,
+          0.758657,
+          0.762962,
+          0.74959,
+          0.769118
+        ],
+        "cv_roc_auc_folds": [
+          0.907182,
+          0.88847,
+          0.895272,
+          0.886506,
+          0.899113
+        ]
+      },
+      "VALID_PIPELINE_TARGET_ENCODING": {
+        "label": "VALID",
+        "leak_type": "none",
+        "description": "Group key target-encoded with sklearn TargetEncoder (cross-fitted) inside each fold",
+        "matched_valid_reference": "VALID_PIPELINE_TARGET_ENCODING",
+        "cv_macro_f1_mean": 0.784502,
+        "cv_macro_f1_std": 0.012688,
+        "cv_roc_auc_mean": 0.906149,
+        "cv_roc_auc_std": 0.007674,
+        "val_macro_f1": 0.776848,
+        "val_roc_auc": 0.898721,
+        "cv_inflation_macro_f1": 0.0,
+        "cv_inflation_roc_auc": 0.0,
+        "folds_leaky_above_reference_macro_f1": "",
+        "optimism_macro_f1": 0.007653,
+        "optimism_roc_auc": 0.007428,
+        "cv_macro_f1_folds": [
+          0.806153,
+          0.774799,
+          0.783921,
+          0.775988,
+          0.781646
+        ],
+        "cv_roc_auc_folds": [
+          0.917027,
+          0.902329,
+          0.903812,
+          0.89723,
+          0.910347
+        ]
+      },
+      "INVALID_LEAKY_PIPELINE_C_TARGET_DERIVED_FEATURE": {
+        "label": "INVALID_LEAKY",
+        "leak_type": "C: target-derived feature",
+        "description": "Group target mean computed on all training rows including the row's own label, then CV",
+        "matched_valid_reference": "VALID_PIPELINE_TARGET_ENCODING",
+        "cv_macro_f1_mean": 0.841862,
+        "cv_macro_f1_std": 0.012815,
+        "cv_roc_auc_mean": 0.946168,
+        "cv_roc_auc_std": 0.007036,
+        "val_macro_f1": 0.755416,
+        "val_roc_auc": 0.865316,
+        "cv_inflation_macro_f1": 0.057361,
+        "cv_inflation_roc_auc": 0.040019,
+        "folds_leaky_above_reference_macro_f1": 5,
+        "optimism_macro_f1": 0.086446,
+        "optimism_roc_auc": 0.080852,
+        "cv_macro_f1_folds": [
+          0.862899,
+          0.836957,
+          0.840015,
+          0.828208,
+          0.841232
+        ],
+        "cv_roc_auc_folds": [
+          0.954952,
+          0.945402,
+          0.947535,
+          0.935378,
+          0.947572
+        ]
+      }
+    }
+  },
+  "notes": {
+    "drop_fnlwgt": "fnlwgt is the census sampling weight, i.e. how many people a row stands for. It describes the survey design, not the person, so it is dropped before splitting.",
+    "drop_education": "education is a text label with an exact one-to-one map to education-num; keeping both doubles one signal (and its one-hot expansion adds 16 redundant columns).",
+    "drops_are_leakage_safe": "Both drops follow from the data dictionary, not from any target statistic, so doing them before the split does not leak information.",
+    "constant_missing_imputation": "Categorical NaNs become an explicit 'Missing' level instead of the mode: missing workclass/occupation mostly mark people outside the labour force, and on training rows the >50K rate differs sharply between missing and present occupation, so the missingness itself is a signal that mode imputation would erase.",
+    "numeric_imputation": "Numeric columns have no NaNs in Adult; the median imputer stays in the pipeline so that the same pipeline survives missing inputs (and is fitted on training folds only).",
+    "handle_unknown_ignore": "Rare native-country levels can be absent from a training fold; handle_unknown='ignore' maps such levels to an all-zero one-hot block instead of raising an error.",
+    "leak_A": "Unsupervised preprocessing (median, mean/std, category list) estimated on all training rows before CV, so held-out folds influence their own scaling.",
+    "leak_B": "SelectKBest(f_classif, k=10) ranked features using the labels of all training rows, including the rows later used as CV validation folds.",
+    "leak_C": "A feature equal to the mean target of the row's group (occupation x education-num x marital-status x sex x age-decade) computed with every training label, including the row's own; for small groups this nearly copies the label.",
+    "honest_score": "For every pipeline the reported honest score is the model refit on all training rows and scored on validation rows that played no part in any fitting. For leak C the validation feature uses group means from training rows only (unseen groups -> training base rate)."
+  }
+}

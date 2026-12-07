@@ -1,0 +1,135 @@
+{
+  "frozen_utc": "2026-12-04T10:03:27.070259+00:00",
+  "selection_rule": "Deploy the frozen candidate with the highest baseline weighted multi-criteria score (performance 0.40 = validation macro-F1; robustness 0.20 = validation macro-F1 retained at 0.5 x train-std Gaussian noise; interpretability 0.15 = ordinal rule; cost 0.15 split equally between single-thread training time and inference time; implementation complexity 0.10 = tuned hyperparameters + pipeline steps). Each criterion is min-max normalised across the candidates with its direction respected. All criteria come from training/validation data only. Every frozen candidate is scored once on the test partition for reporting; test scores are not used to change the choice.",
+  "baseline_weights": {
+    "performance": 0.4,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "cost": 0.15,
+    "complexity": 0.1
+  },
+  "winner": "gradient_boosting",
+  "winner_display_name": "Gradient Boosting",
+  "candidates": [
+    {
+      "key": "logreg",
+      "display_name": "LogReg",
+      "builder": "src.q2_classification.build_q2_pipeline",
+      "builder_name": "logreg",
+      "params": {
+        "C": 1.0,
+        "numeric_transform": "standard",
+        "class_weight": null
+      },
+      "fitted_on": "9,000 training rows (no refit on validation)",
+      "val_macro_f1": 0.774775,
+      "baseline_weighted_score": 0.565908
+    },
+    {
+      "key": "knn",
+      "display_name": "k-NN",
+      "builder": "src.q2_classification.build_q2_pipeline",
+      "builder_name": "knn",
+      "params": {
+        "n_neighbors": 31,
+        "weights": "uniform",
+        "oversample": false
+      },
+      "fitted_on": "9,000 training rows (no refit on validation)",
+      "val_macro_f1": 0.767679,
+      "baseline_weighted_score": 0.325
+    },
+    {
+      "key": "decision_tree",
+      "display_name": "Decision Tree",
+      "builder": "src.q4_trees_ensembles.build_q4_pipeline",
+      "builder_name": "decision_tree",
+      "params": {
+        "ccp_alpha": 0.0005,
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 1
+      },
+      "fitted_on": "9,000 training rows (no refit on validation)",
+      "val_macro_f1": 0.772253,
+      "baseline_weighted_score": 0.392968
+    },
+    {
+      "key": "random_forest",
+      "display_name": "Random Forest",
+      "builder": "src.q4_trees_ensembles.build_q4_pipeline",
+      "builder_name": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "max_features": 0.25
+      },
+      "fitted_on": "9,000 training rows (no refit on validation)",
+      "val_macro_f1": 0.785759,
+      "baseline_weighted_score": 0.400654
+    },
+    {
+      "key": "gradient_boosting",
+      "display_name": "Gradient Boosting",
+      "builder": "src.q4_trees_ensembles.build_q4_pipeline",
+      "builder_name": "gradient_boosting",
+      "params": {
+        "learning_rate": 0.3,
+        "n_estimators": 119,
+        "max_depth": 3
+      },
+      "fitted_on": "9,000 training rows (no refit on validation)",
+      "val_macro_f1": 0.806593,
+      "baseline_weighted_score": 0.571111
+    }
+  ],
+  "criteria_raw": [
+    {
+      "key": "logreg",
+      "val_macro_f1": 0.774775,
+      "robustness_retained_at_0.5": 0.962423,
+      "interpretability_score": 3,
+      "train_seconds": 0.07886,
+      "inference_ms_per_1000_rows": 2.275167,
+      "implementation_complexity": 7
+    },
+    {
+      "key": "knn",
+      "val_macro_f1": 0.767679,
+      "robustness_retained_at_0.5": 0.983849,
+      "interpretability_score": 1,
+      "train_seconds": 0.031575,
+      "inference_ms_per_1000_rows": 22.6432,
+      "implementation_complexity": 7
+    },
+    {
+      "key": "decision_tree",
+      "val_macro_f1": 0.772253,
+      "robustness_retained_at_0.5": 0.923133,
+      "interpretability_score": 3,
+      "train_seconds": 0.066833,
+      "inference_ms_per_1000_rows": 2.133433,
+      "implementation_complexity": 8
+    },
+    {
+      "key": "random_forest",
+      "val_macro_f1": 0.785759,
+      "robustness_retained_at_0.5": 0.941505,
+      "interpretability_score": 1,
+      "train_seconds": 0.720387,
+      "inference_ms_per_1000_rows": 12.1936,
+      "implementation_complexity": 7
+    },
+    {
+      "key": "gradient_boosting",
+      "val_macro_f1": 0.806593,
+      "robustness_retained_at_0.5": 0.903897,
+      "interpretability_score": 1,
+      "train_seconds": 1.247723,
+      "inference_ms_per_1000_rows": 3.197067,
+      "implementation_complexity": 6
+    }
+  ],
+  "test_access": "none before this file was written; load_test_data('classification', 'q5') is called once afterwards",
+  "sha256_of_content": "f555136036ebeab5f52faa5ad47311e6e4da89b17a17d6ec54fe5ff61cf73db4"
+}

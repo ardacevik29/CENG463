@@ -1,0 +1,5 @@
+model_family,model_key,intervention,cv_macro_f1_mean,cv_macro_f1_std,val_accuracy,val_macro_f1,val_pr_auc,val_roc_auc,val_precision_gt50k,val_recall_gt50k,val_f1_gt50k,val_precision_le50k,val_recall_le50k,val_f1_le50k,val_false_negatives,val_false_positives
+LogisticRegression,logreg,none,0.784372,0.013419,0.846333,0.774775,0.748058,0.897546,0.729776,0.582418,0.647823,0.874328,0.930898,0.901727,304,157
+LogisticRegression,logreg_balanced,class_weight='balanced' (loss reweighting),0.769816,0.011626,0.809333,0.771256,0.744986,0.897242,0.574427,0.826923,0.677928,0.935451,0.803697,0.864583,126,446
+k-NN,knn,none,0.77574,0.007919,0.841667,0.767679,0.717701,0.884475,0.71848,0.571429,0.636572,0.871128,0.928257,0.898785,312,163
+k-NN,knn_oversampled,RandomOverSampler inside the pipeline (training folds only),0.746083,0.009522,0.792667,0.754871,0.699168,0.880157,0.548446,0.824176,0.658617,0.932844,0.78257,0.851125,128,494

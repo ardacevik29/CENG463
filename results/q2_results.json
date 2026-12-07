@@ -1,0 +1,777 @@
+{
+  "question": "Q2",
+  "title": "Baseline and classical classifiers (Dummy, Logistic Regression, Naive Bayes, k-NN)",
+  "seed": 42,
+  "data": {
+    "dataset": "Adult Census Income (OpenML data_id=1590)",
+    "n_train": 9000,
+    "n_val": 3000,
+    "positive_class": ">50K",
+    "minority_share_train": 0.242889,
+    "minority_share_val": 0.242667,
+    "test_set_used": false
+  },
+  "protocol": {
+    "tuning": "GridSearchCV on the 9,000 training rows, 5-fold StratifiedKFold(shuffle=True, random_state=42), scoring='f1_macro'; the best setting is refit on all training rows and scored once on validation",
+    "decision_threshold": 0.5,
+    "grids": {
+      "logreg": {
+        "clf__C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "pre__numeric_transform": [
+          "standard",
+          "log1p_standard"
+        ]
+      },
+      "bernoulli_nb": {
+        "clf__alpha": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "pre__n_bins": [
+          3,
+          5,
+          10
+        ]
+      },
+      "knn": {
+        "clf__n_neighbors": [
+          5,
+          15,
+          31,
+          51
+        ],
+        "clf__weights": [
+          "uniform",
+          "distance"
+        ]
+      }
+    },
+    "n_grid_combinations": {
+      "logreg": 10,
+      "bernoulli_nb": 12,
+      "knn": 8
+    },
+    "tuning_seconds": {
+      "logreg": 5.689107,
+      "bernoulli_nb": 1.480943,
+      "knn": 5.116237
+    },
+    "lr_max_iter": 5000,
+    "n_features_scaled_onehot": 90
+  },
+  "best_params": {
+    "logreg": {
+      "C": 1.0,
+      "numeric_transform": "standard"
+    },
+    "bernoulli_nb": {
+      "alpha": 0.1,
+      "n_bins": 5
+    },
+    "knn": {
+      "n_neighbors": 31,
+      "weights": "uniform"
+    }
+  },
+  "best_cv_macro_f1": {
+    "logreg": 0.784372,
+    "bernoulli_nb": 0.735582,
+    "knn": 0.77574
+  },
+  "models": {
+    "dummy_most_frequent": {
+      "display_name": "Dummy (most frequent)",
+      "builder": "dummy",
+      "params": {},
+      "cv_macro_f1_mean": 0.430884,
+      "cv_macro_f1_std": 7.2e-05,
+      "cv_macro_f1_folds": [
+        0.43092,
+        0.43092,
+        0.43092,
+        0.43092,
+        0.43074
+      ],
+      "cv_train_macro_f1_mean": 0.430884,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.757333,
+        "macro_f1": 0.430956,
+        "balanced_accuracy": 0.5,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.757333,
+            "recall": 1.0,
+            "f1": 0.861912,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            2272,
+            0
+          ],
+          [
+            728,
+            0
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.242667
+      },
+      "fit_seconds": 0.040627,
+      "predict_seconds_val": 0.008105,
+      "predict_ms_per_1000_rows": 2.701767
+    },
+    "logreg": {
+      "display_name": "Logistic Regression",
+      "builder": "logreg",
+      "params": {
+        "C": 1.0,
+        "numeric_transform": "standard",
+        "class_weight": null
+      },
+      "cv_macro_f1_mean": 0.784372,
+      "cv_macro_f1_std": 0.013419,
+      "cv_macro_f1_folds": [
+        0.809152,
+        0.77641,
+        0.785153,
+        0.769767,
+        0.781377
+      ],
+      "cv_train_macro_f1_mean": 0.789191,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.846333,
+        "macro_f1": 0.774775,
+        "balanced_accuracy": 0.756658,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.874328,
+            "recall": 0.930898,
+            "f1": 0.901727,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.729776,
+            "recall": 0.582418,
+            "f1": 0.647823,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            2115,
+            157
+          ],
+          [
+            304,
+            424
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.193667,
+        "roc_auc": 0.897546,
+        "pr_auc": 0.748058
+      },
+      "fit_seconds": 0.186235,
+      "predict_seconds_val": 0.018373,
+      "predict_ms_per_1000_rows": 6.124367
+    },
+    "bernoulli_nb": {
+      "display_name": "Bernoulli NB (binary representation)",
+      "builder": "bernoulli_nb",
+      "params": {
+        "alpha": 0.1,
+        "n_bins": 5
+      },
+      "cv_macro_f1_mean": 0.735582,
+      "cv_macro_f1_std": 0.008118,
+      "cv_macro_f1_folds": [
+        0.738585,
+        0.729884,
+        0.74919,
+        0.734774,
+        0.725474
+      ],
+      "cv_train_macro_f1_mean": 0.735658,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.784,
+        "macro_f1": 0.74302,
+        "balanced_accuracy": 0.786916,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.921599,
+            "recall": 0.78125,
+            "f1": 0.845641,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.537244,
+            "recall": 0.792582,
+            "f1": 0.6404,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            1775,
+            497
+          ],
+          [
+            151,
+            577
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.358,
+        "roc_auc": 0.875646,
+        "pr_auc": 0.677284
+      },
+      "fit_seconds": 0.07382,
+      "predict_seconds_val": 0.013223,
+      "predict_ms_per_1000_rows": 4.407767
+    },
+    "gaussian_nb_ablation": {
+      "display_name": "Gaussian NB on scaled one-hot (ablation)",
+      "builder": "gaussian_nb",
+      "params": {},
+      "cv_macro_f1_mean": 0.348947,
+      "cv_macro_f1_std": 0.039937,
+      "cv_macro_f1_folds": [
+        0.319051,
+        0.295167,
+        0.408393,
+        0.347617,
+        0.374507
+      ],
+      "cv_train_macro_f1_mean": 0.353926,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.381333,
+        "macro_f1": 0.376578,
+        "balanced_accuracy": 0.579881,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.946352,
+            "recall": 0.194102,
+            "f1": 0.322133,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.277427,
+            "recall": 0.965659,
+            "f1": 0.431024,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            441,
+            1831
+          ],
+          [
+            25,
+            703
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.844667,
+        "roc_auc": 0.675152,
+        "pr_auc": 0.335064
+      },
+      "fit_seconds": 0.045283,
+      "predict_seconds_val": 0.011784,
+      "predict_ms_per_1000_rows": 3.928067
+    },
+    "knn": {
+      "display_name": "k-NN",
+      "builder": "knn",
+      "params": {
+        "n_neighbors": 31,
+        "weights": "uniform",
+        "oversample": false
+      },
+      "cv_macro_f1_mean": 0.77574,
+      "cv_macro_f1_std": 0.007919,
+      "cv_macro_f1_folds": [
+        0.790507,
+        0.777191,
+        0.770366,
+        0.768636,
+        0.771997
+      ],
+      "cv_train_macro_f1_mean": 0.784279,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.841667,
+        "macro_f1": 0.767679,
+        "balanced_accuracy": 0.749843,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.871128,
+            "recall": 0.928257,
+            "f1": 0.898785,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.71848,
+            "recall": 0.571429,
+            "f1": 0.636572,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            2109,
+            163
+          ],
+          [
+            312,
+            416
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.193,
+        "roc_auc": 0.884475,
+        "pr_auc": 0.717701
+      },
+      "fit_seconds": 0.051132,
+      "predict_seconds_val": 0.143727,
+      "predict_ms_per_1000_rows": 47.909133
+    },
+    "logreg_balanced": {
+      "display_name": "Logistic Regression + class_weight=balanced",
+      "builder": "logreg",
+      "params": {
+        "C": 1.0,
+        "numeric_transform": "standard",
+        "class_weight": "balanced"
+      },
+      "cv_macro_f1_mean": 0.769816,
+      "cv_macro_f1_std": 0.011626,
+      "cv_macro_f1_folds": [
+        0.785829,
+        0.765583,
+        0.777442,
+        0.751307,
+        0.76892
+      ],
+      "cv_train_macro_f1_mean": 0.774773,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.809333,
+        "macro_f1": 0.771256,
+        "balanced_accuracy": 0.81531,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.935451,
+            "recall": 0.803697,
+            "f1": 0.864583,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.574427,
+            "recall": 0.826923,
+            "f1": 0.677928,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            1826,
+            446
+          ],
+          [
+            126,
+            602
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.349333,
+        "roc_auc": 0.897242,
+        "pr_auc": 0.744986
+      },
+      "fit_seconds": 0.114293,
+      "predict_seconds_val": 0.007664,
+      "predict_ms_per_1000_rows": 2.554567
+    },
+    "knn_oversampled": {
+      "display_name": "k-NN + training-only random oversampling",
+      "builder": "knn",
+      "params": {
+        "n_neighbors": 31,
+        "weights": "uniform",
+        "oversample": true
+      },
+      "cv_macro_f1_mean": 0.746083,
+      "cv_macro_f1_std": 0.009522,
+      "cv_macro_f1_folds": [
+        0.763713,
+        0.73636,
+        0.741323,
+        0.741316,
+        0.747705
+      ],
+      "cv_train_macro_f1_mean": 0.771289,
+      "val": {
+        "n": 3000,
+        "accuracy": 0.792667,
+        "macro_f1": 0.754871,
+        "balanced_accuracy": 0.803373,
+        "per_class": {
+          "<=50K": {
+            "precision": 0.932844,
+            "recall": 0.78257,
+            "f1": 0.851125,
+            "support": 2272
+          },
+          ">50K": {
+            "precision": 0.548446,
+            "recall": 0.824176,
+            "f1": 0.658617,
+            "support": 728
+          }
+        },
+        "confusion_matrix": [
+          [
+            1778,
+            494
+          ],
+          [
+            128,
+            600
+          ]
+        ],
+        "confusion_matrix_layout": "rows = true [<=50K, >50K], cols = predicted [<=50K, >50K]",
+        "positive_rate_true": 0.242667,
+        "positive_rate_pred": 0.364667,
+        "roc_auc": 0.880157,
+        "pr_auc": 0.699168
+      },
+      "fit_seconds": 0.038762,
+      "predict_seconds_val": 0.135386,
+      "predict_ms_per_1000_rows": 45.128633
+    }
+  },
+  "imbalance_interventions": {
+    "logreg": {
+      "intervention": "class_weight='balanced'",
+      "recall_gt50k_before": 0.582418,
+      "recall_gt50k_after": 0.826923,
+      "precision_gt50k_before": 0.729776,
+      "precision_gt50k_after": 0.574427,
+      "macro_f1_before": 0.774775,
+      "macro_f1_after": 0.771256,
+      "accuracy_before": 0.846333,
+      "accuracy_after": 0.809333,
+      "pr_auc_before": 0.748058,
+      "pr_auc_after": 0.744986,
+      "cv_macro_f1_before": 0.784372,
+      "cv_macro_f1_after": 0.769816
+    },
+    "knn": {
+      "intervention": "RandomOverSampler(random_state=42) inside an imblearn Pipeline, applied to training folds only",
+      "recall_gt50k_before": 0.571429,
+      "recall_gt50k_after": 0.824176,
+      "precision_gt50k_before": 0.71848,
+      "precision_gt50k_after": 0.548446,
+      "macro_f1_before": 0.767679,
+      "macro_f1_after": 0.754871,
+      "accuracy_before": 0.841667,
+      "accuracy_after": 0.792667,
+      "pr_auc_before": 0.717701,
+      "pr_auc_after": 0.699168,
+      "cv_macro_f1_before": 0.77574,
+      "cv_macro_f1_after": 0.746083
+    }
+  },
+  "naive_bayes_representation": {
+    "effective_bins_per_binned_column": {
+      "age": 5,
+      "education-num": 4,
+      "hours-per-week": 4
+    },
+    "n_binary_features": 100,
+    "zero_inflated_columns_as_indicator": [
+      "capital-gain",
+      "capital-loss"
+    ],
+    "share_of_zeros_train": {
+      "capital-gain": 0.914333,
+      "capital-loss": 0.952111
+    }
+  },
+  "finalized_candidate": {
+    "key": "logreg",
+    "display_name": "Logistic Regression",
+    "builder": "logreg",
+    "params": {
+      "C": 1.0,
+      "numeric_transform": "standard",
+      "class_weight": null
+    },
+    "val_macro_f1": 0.774775,
+    "rule": "highest validation macro-F1 among the tuned non-dummy models and their imbalance-intervention variants (GaussianNB ablation excluded)"
+  },
+  "strongest_non_tree": {
+    "key": "logreg",
+    "display_name": "Logistic Regression",
+    "builder": "logreg",
+    "params": {
+      "C": 1.0,
+      "numeric_transform": "standard",
+      "class_weight": null
+    },
+    "val_macro_f1": 0.774775,
+    "cv_macro_f1_mean": 0.784372
+  },
+  "error_analysis": {
+    "candidate": "logreg",
+    "n_val_errors_total": 461,
+    "n_false_negatives": 304,
+    "n_false_positives": 157,
+    "exported_rows": 20,
+    "selection": "10 false negatives with the lowest P(>50K) and 10 false positives with the highest P(>50K)",
+    "top10_fn_p_gt_50k_range": [
+      0.002226,
+      0.031618
+    ],
+    "top10_fp_p_gt_50k_range": [
+      0.901571,
+      0.98575
+    ],
+    "tag_definitions": {
+      "missing_occupation": "occupation is NaN (shown as 'Missing' to the model)",
+      "missing_workclass": "workclass is NaN",
+      "capital_gain_pos": "capital-gain > 0",
+      "capital_loss_pos": "capital-loss > 0",
+      "married_civ_spouse": "marital-status == Married-civ-spouse",
+      "young_lt_30": "age < 30",
+      "high_hours_ge_50": "hours-per-week >= 50",
+      "low_hours_lt_35": "hours-per-week < 35",
+      "education_num_ge_13": "education-num >= 13 (Bachelors or higher)",
+      "education_num_le_9": "education-num <= 9 (HS-grad or lower)",
+      "female": "sex == Female",
+      "self_employed": "workclass in {Self-emp-not-inc, Self-emp-inc}",
+      "borderline_0.4_0.6": "0.4 <= P(>50K) <= 0.6"
+    },
+    "tag_stats": {
+      "missing_occupation": {
+        "n_in_top10_fn": 1,
+        "n_in_top10_fp": 0,
+        "pct_all_fn": 4.605263,
+        "pct_all_fp": 1.910828,
+        "pct_all_val": 5.5,
+        "pct_val_true_gt50k": 3.159341,
+        "pct_val_true_le50k": 6.25,
+        "fn_rate_within_tag_true_gt50k": 60.869565,
+        "fp_rate_within_tag_true_le50k": 2.112676,
+        "n_val_rows_with_tag": 165
+      },
+      "missing_workclass": {
+        "n_in_top10_fn": 1,
+        "n_in_top10_fp": 0,
+        "pct_all_fn": 4.605263,
+        "pct_all_fp": 1.910828,
+        "pct_all_val": 5.5,
+        "pct_val_true_gt50k": 3.159341,
+        "pct_val_true_le50k": 6.25,
+        "fn_rate_within_tag_true_gt50k": 60.869565,
+        "fp_rate_within_tag_true_le50k": 2.112676,
+        "n_val_rows_with_tag": 165
+      },
+      "capital_gain_pos": {
+        "n_in_top10_fn": 0,
+        "n_in_top10_fp": 6,
+        "pct_all_fn": 2.302632,
+        "pct_all_fp": 16.56051,
+        "pct_all_val": 7.7,
+        "pct_val_true_gt50k": 20.604396,
+        "pct_val_true_le50k": 3.565141,
+        "fn_rate_within_tag_true_gt50k": 4.666667,
+        "fp_rate_within_tag_true_le50k": 32.098765,
+        "n_val_rows_with_tag": 231
+      },
+      "capital_loss_pos": {
+        "n_in_top10_fn": 0,
+        "n_in_top10_fp": 3,
+        "pct_all_fn": 4.605263,
+        "pct_all_fp": 15.286624,
+        "pct_all_val": 5.2,
+        "pct_val_true_gt50k": 10.164835,
+        "pct_val_true_le50k": 3.609155,
+        "fn_rate_within_tag_true_gt50k": 18.918919,
+        "fp_rate_within_tag_true_le50k": 29.268293,
+        "n_val_rows_with_tag": 156
+      },
+      "married_civ_spouse": {
+        "n_in_top10_fn": 2,
+        "n_in_top10_fp": 9,
+        "pct_all_fn": 75.328947,
+        "pct_all_fp": 91.082803,
+        "pct_all_val": 45.233333,
+        "pct_val_true_gt50k": 85.164835,
+        "pct_val_true_le50k": 32.43838,
+        "fn_rate_within_tag_true_gt50k": 36.935484,
+        "fp_rate_within_tag_true_le50k": 19.402985,
+        "n_val_rows_with_tag": 1357
+      },
+      "young_lt_30": {
+        "n_in_top10_fn": 2,
+        "n_in_top10_fp": 1,
+        "pct_all_fn": 7.565789,
+        "pct_all_fp": 5.732484,
+        "pct_all_val": 29.8,
+        "pct_val_true_gt50k": 5.357143,
+        "pct_val_true_le50k": 37.632042,
+        "fn_rate_within_tag_true_gt50k": 58.974359,
+        "fp_rate_within_tag_true_le50k": 1.052632,
+        "n_val_rows_with_tag": 894
+      },
+      "high_hours_ge_50": {
+        "n_in_top10_fn": 3,
+        "n_in_top10_fp": 3,
+        "pct_all_fn": 21.381579,
+        "pct_all_fp": 45.859873,
+        "pct_all_val": 19.4,
+        "pct_val_true_gt50k": 31.730769,
+        "pct_val_true_le50k": 15.448944,
+        "fn_rate_within_tag_true_gt50k": 28.138528,
+        "fp_rate_within_tag_true_le50k": 20.512821,
+        "n_val_rows_with_tag": 582
+      },
+      "low_hours_lt_35": {
+        "n_in_top10_fn": 3,
+        "n_in_top10_fp": 1,
+        "pct_all_fn": 7.565789,
+        "pct_all_fp": 7.643312,
+        "pct_all_val": 16.833333,
+        "pct_val_true_gt50k": 5.21978,
+        "pct_val_true_le50k": 20.554577,
+        "fn_rate_within_tag_true_gt50k": 60.526316,
+        "fp_rate_within_tag_true_le50k": 2.569593,
+        "n_val_rows_with_tag": 505
+      },
+      "education_num_ge_13": {
+        "n_in_top10_fn": 1,
+        "n_in_top10_fp": 9,
+        "pct_all_fn": 18.092105,
+        "pct_all_fp": 58.598726,
+        "pct_all_val": 23.833333,
+        "pct_val_true_gt50k": 46.703297,
+        "pct_val_true_le50k": 16.505282,
+        "fn_rate_within_tag_true_gt50k": 16.176471,
+        "fp_rate_within_tag_true_le50k": 24.533333,
+        "n_val_rows_with_tag": 715
+      },
+      "education_num_le_9": {
+        "n_in_top10_fn": 6,
+        "n_in_top10_fp": 1,
+        "pct_all_fn": 46.710526,
+        "pct_all_fp": 14.649682,
+        "pct_all_val": 46.8,
+        "pct_val_true_gt50k": 27.06044,
+        "pct_val_true_le50k": 53.125,
+        "fn_rate_within_tag_true_gt50k": 72.081218,
+        "fp_rate_within_tag_true_le50k": 1.905551,
+        "n_val_rows_with_tag": 1404
+      },
+      "female": {
+        "n_in_top10_fn": 4,
+        "n_in_top10_fp": 2,
+        "pct_all_fn": 17.105263,
+        "pct_all_fp": 8.280255,
+        "pct_all_val": 33.233333,
+        "pct_val_true_gt50k": 14.148352,
+        "pct_val_true_le50k": 39.348592,
+        "fn_rate_within_tag_true_gt50k": 50.485437,
+        "fp_rate_within_tag_true_le50k": 1.454139,
+        "n_val_rows_with_tag": 997
+      },
+      "self_employed": {
+        "n_in_top10_fn": 1,
+        "n_in_top10_fp": 2,
+        "pct_all_fn": 11.842105,
+        "pct_all_fp": 19.745223,
+        "pct_all_val": 10.6,
+        "pct_val_true_gt50k": 14.972527,
+        "pct_val_true_le50k": 9.198944,
+        "fn_rate_within_tag_true_gt50k": 33.027523,
+        "fp_rate_within_tag_true_le50k": 14.832536,
+        "n_val_rows_with_tag": 318
+      },
+      "borderline_0.4_0.6": {
+        "n_in_top10_fn": 0,
+        "n_in_top10_fp": 0,
+        "pct_all_fn": 19.736842,
+        "pct_all_fp": 35.031847,
+        "pct_all_val": 8.833333,
+        "pct_val_true_gt50k": 16.620879,
+        "pct_val_true_le50k": 6.338028,
+        "fn_rate_within_tag_true_gt50k": 49.586777,
+        "fp_rate_within_tag_true_le50k": 38.194444,
+        "n_val_rows_with_tag": 265
+      }
+    }
+  },
+  "rebuild_check": {
+    "logreg": {
+      "reported_val_macro_f1": 0.774775,
+      "rebuilt_val_macro_f1": 0.774775,
+      "identical": true
+    },
+    "bernoulli_nb": {
+      "reported_val_macro_f1": 0.74302,
+      "rebuilt_val_macro_f1": 0.74302,
+      "identical": true
+    },
+    "knn": {
+      "reported_val_macro_f1": 0.767679,
+      "rebuilt_val_macro_f1": 0.767679,
+      "identical": true
+    }
+  },
+  "notes": {
+    "naive_bayes_variant": "GaussianNB assumes each feature is normal within a class. Adult breaks this twice: capital-gain/capital-loss are >90% zeros with a long tail, and 85 of the 90 scaled columns are 0/1 dummies. BernoulliNB with a fully binary representation matches its event model: quantile bins (one-hot) for age, education-num and hours-per-week, a >0 indicator for each zero-inflated money column, and the Q1 one-hot block for categoricals. GaussianNB on the scaled one-hot matrix is kept only as an ablation row.",
+    "kbins_collapse": "Quantile edges coincide on discrete columns, so sklearn merges bins (e.g. education-num and hours-per-week get fewer bins than requested; see naive_bayes_representation.effective_bins). The matching 'Bins whose width are too small' warning is silenced only inside QuietKBinsDiscretizer.fit. capital-gain/capital-loss would collapse to a single bin, so they use a >0 indicator instead.",
+    "representation_choice": "Second tuned dimension per model: LogisticRegression - numeric_transform (plain standardisation vs signed log1p on capital-gain/loss before scaling); BernoulliNB - number of quantile bins; k-NN - neighbour weighting (uniform vs distance).",
+    "metric_choice_inputs": "minority share (>50K) in validation = 0.2427; the Dummy (most_frequent) baseline already reaches accuracy 0.7573 while its macro-F1 is 0.4310 and its >50K recall is 0.0. Macro-F1 is the tuning metric; PR-AUC (average precision) is reported as the threshold-free view of the minority class.",
+    "interventions": "Both interventions keep the tuned hyperparameters fixed and change one thing. Oversampling happens inside an imblearn Pipeline, so CV validation folds and the validation split are never resampled.",
+    "timing": "fit_seconds = refit on 9,000 training rows; predict_ms_per_1000_rows = wall time of predict_proba on the 3,000 validation rows scaled to 1,000 rows, single process",
+    "tree_models": "Tree models are handled in Q4 with the same splits, folds and metric."
+  },
+  "outputs": [
+    "results/figures/fig_q2_confusion_matrices.png",
+    "results/figures/fig_q2_roc_pr.png",
+    "results/tables/q2_model_comparison.csv",
+    "results/tables/q2_tuning_results.csv",
+    "results/tables/q2_imbalance_intervention.csv",
+    "results/tables/q2_misclassified_val.csv"
+  ],
+  "runtime_seconds": 17.71
+}

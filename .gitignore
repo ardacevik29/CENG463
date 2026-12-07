@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.claude/
+*.zip
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.xdv

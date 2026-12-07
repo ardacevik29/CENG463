@@ -1,0 +1,13 @@
+scenario,n_rows,method,split,n_seeds,n_split_rows,mean_minority_share,sd_minority_share_pp,mean_abs_dev_pp,p95_abs_dev_pp,max_abs_dev_pp,mean_female_rate_abs_dev_pp,pct_seeds_level_unseen_in_train,pct_seeds_missing_train_level,mean_n_levels_unseen_in_train,mean_n_train_levels_absent
+full_sample,15000,stratified,train,200,9000,0.2428,0.0056,0.0054,0.0089,0.0089,0.2488,,,,
+full_sample,15000,stratified,val,200,3000,0.2428,0.0167,0.0168,0.02,0.02,0.6341,29.0,100.0,0.325,4.245
+full_sample,15000,stratified,test,200,3000,0.2427,0.0,0.0133,0.0133,0.0133,0.6103,28.0,99.0,0.3,4.435
+full_sample,15000,random,train,200,9000,0.243,0.274,0.2192,0.5324,0.8311,0.285,,,,
+full_sample,15000,random,val,200,3000,0.2415,0.6891,0.5554,1.3467,2.2133,0.7217,22.0,100.0,0.255,4.39
+full_sample,15000,random,test,200,3000,0.2435,0.6892,0.5577,1.3547,1.7133,0.6855,19.5,100.0,0.23,4.285
+small_n,500,stratified,train,200,300,0.2438,1.8852,0.1167,0.2667,0.2667,1.3431,,,,
+small_n,500,stratified,val,200,100,0.244,1.9463,0.265,0.6,0.6,3.2863,97.5,100.0,3.34,13.685
+small_n,500,stratified,test,200,100,0.244,1.8971,0.229,0.4,0.4,3.3981,98.5,100.0,3.335,13.385
+small_n,500,random,train,200,300,0.2424,2.5157,1.2513,3.0667,3.9333,1.6456,,,,
+small_n,500,random,val,200,100,0.2458,3.9485,2.947,7.41,9.2,3.9862,97.5,100.0,3.07,14.24
+small_n,500,random,test,200,100,0.2466,4.4197,3.231,7.6,12.0,4.2305,96.5,100.0,2.935,13.89

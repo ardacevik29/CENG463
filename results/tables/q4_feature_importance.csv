@@ -1,0 +1,13 @@
+feature,mdi_importance_train,permutation_drop_macro_f1_val_mean,permutation_drop_macro_f1_val_std,rank_mdi,rank_permutation,rank_difference_mdi_minus_perm,feature_type,n_onehot_or_numeric_columns
+marital-status,0.16112,0.073594,0.003723,1,1,0,categorical,7
+capital-gain,0.144671,0.063945,0.003258,3,2,1,numeric,1
+education-num,0.1447,0.042476,0.004725,2,3,-1,numeric,1
+occupation,0.10119,0.032865,0.009096,5,4,1,categorical,15
+age,0.123654,0.030209,0.003346,4,5,-1,numeric,1
+capital-loss,0.042841,0.019471,0.002317,9,6,3,numeric,1
+relationship,0.097467,0.014811,0.002479,6,7,-1,categorical,6
+hours-per-week,0.078762,0.01304,0.002292,7,8,-1,numeric,1
+sex,0.014274,0.004134,0.001095,12,9,3,categorical,2
+workclass,0.047927,0.002453,0.00296,8,10,-2,categorical,9
+native-country,0.026958,0.000454,0.001783,10,11,-1,categorical,41
+race,0.016435,-0.0009,0.000663,11,12,-1,categorical,5

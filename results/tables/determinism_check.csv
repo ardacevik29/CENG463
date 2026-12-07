@@ -1,0 +1,7 @@
+quantity,run_1,run_2,note
+total_runtime_seconds,116.08,118.63,wall clock of python run_all.py
+non_timing_values_that_differ,0,0,metrics_summary.json leaves and tables/*.csv cells compared; only timing fields and timing-derived selection scores differed (157 leaves)
+q5_baseline_winner,gradient_boosting,gradient_boosting,"frozen multi-criteria rule, baseline weights"
+q5_baseline_runner_up,logreg,logreg,
+q5_baseline_margin_winner_minus_runner_up,0.007845,0.005202,depends on measured train/inference times
+q5_timing_jitter_same_winner_share,0.996,0.922,"1000 draws, multiplicative log-normal jitter sd 0.2"

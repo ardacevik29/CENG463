@@ -1,0 +1,6 @@
+model_key,model,params,cv_macro_f1_mean,cv_macro_f1_std,train_macro_f1,val_macro_f1,val_accuracy,val_balanced_accuracy,val_roc_auc,val_pr_auc,val_recall_gt50k,val_precision_gt50k,val_recall_le50k,train_seconds,inference_ms_per_1000_rows
+decision_tree,Decision Tree,"{""ccp_alpha"": 0.0005, ""criterion"": ""gini"", ""max_depth"": 12, ""min_samples_leaf"": 1}",0.786047,0.014503,0.79106,0.772253,0.854333,0.741869,0.901335,0.766449,0.523352,0.808917,0.960387,0.060949,2.136533
+random_forest,Random Forest,"{""max_depth"": 16, ""max_features"": 0.25, ""n_estimators"": 100}",0.794641,0.014548,0.903696,0.785759,0.857333,0.761586,0.910088,0.798194,0.575549,0.77881,0.947623,0.723386,12.3536
+adaboost,AdaBoost (stumps),"{""learning_rate"": 1.0, ""n_estimators"": 393}",0.788736,0.012904,0.792653,0.784108,0.854333,0.762873,0.910909,0.788205,0.585165,0.759358,0.940581,2.924605,71.907567
+gradient_boosting,Gradient Boosting (depth 3),"{""learning_rate"": 0.3, ""max_depth"": 3, ""n_estimators"": 119}",0.812393,0.009033,0.851725,0.806593,0.868333,0.785651,0.922144,0.820569,0.625,0.788562,0.946303,1.249941,3.126867
+q2_reference,Logistic Regression (Q2 reference),"{""C"": 1.0, ""class_weight"": null, ""numeric_transform"": ""standard""}",0.784372,0.013419,0.786941,0.774775,0.846333,0.756658,0.897546,0.748058,0.582418,0.729776,0.930898,0.079096,2.151233
